@@ -4,10 +4,12 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-11-01",
 
-  // public/ 直接當靜態網站送出；POST /tts 不對應任何檔案，所以會落到 Worker
+  // public/ 是靜態網站；所有請求都先進 Worker，/tts 和 /translate 以外的再交給 ASSETS
   "assets": {
     "directory": "./public",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    // 預設是靜態檔直接送出、不經過 Worker，CSP 等安全標頭就加不上去
+    "run_worker_first": true
   },
 
   "vars": {
