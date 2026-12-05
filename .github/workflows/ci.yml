@@ -63,6 +63,10 @@ jobs:
           code=$(curl -s -o /dev/null -w '%{http_code}' "$URL/")
           [ "$code" = "200" ] || { echo "首頁回 $code"; exit 1; }
 
+          echo "→ 首頁要帶 CSP"
+          # 單元測試測不到這件事：標頭有沒有套上，取決於 Cloudflare 的路由設定
+          curl -sSI "$URL/" | grep -qi '^content-security-policy:'             || { echo "首頁沒有 content-security-policy"; exit 1; }
+
           echo "→ /tts 要吐出真的 MP3"
           # token 走標頭而不是查詢字串：萬一 curl 把網址印進錯誤訊息，
           # 也不會連帶把 token 一起印出來
